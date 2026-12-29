@@ -17,7 +17,8 @@ jobs:
       - run: npm run build
       - name: The page is served with its script
         run: |
-          npm start &
+          # The server stops when its input closes, so hold that open.
+          tail -f /dev/null | npm start &
           sleep 3
           curl -sf http://127.0.0.1:8000/ | grep -q 'main.js'
           curl -sf http://127.0.0.1:8000/main.js | grep -q 'BAKEHEAD'
