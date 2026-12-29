@@ -1,0 +1,20 @@
+{
+  "name": "bakehead",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A bread-baking timer for high altitude and Dutch ovens",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "start": "esbuild main.jsx --bundle --jsx=automatic --outdir=www --servedir=www --serve=127.0.0.1:8000",
+    "build": "esbuild main.jsx --bundle --jsx=automatic --minify --define:process.env.NODE_ENV='\"production\"' --outdir=www",
+    "test": "node --test tests/bakehead.test.mjs"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

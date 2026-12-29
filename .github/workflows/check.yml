@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: Apache-2.0
+# Builds and tests Bakehead on every push and proposed change.
+name: check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - name: The page is served with its script
+        run: |
+          npm start &
+          sleep 3
+          curl -sf http://127.0.0.1:8000/ | grep -q 'main.js'
+          curl -sf http://127.0.0.1:8000/main.js | grep -q 'BAKEHEAD'
