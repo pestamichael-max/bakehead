@@ -20,8 +20,8 @@ Help a home baker time bread under changing conditions. What stays the same in a
 ## The sums
 
 - **Rising time** = base time × 2^((calibrated temperature − today's) ÷ degrees per doubling) × altitude multiplier. It starts at 17 °F per doubling.
-- **Boiling point** = 212 °F − 1.9 °F for each 1,000 feet. In Denver that is about 202 °F.
-- **Pull temperature** = the lower of 207 °F and the local boiling point (rounded) less 2 °F. In Denver that is 200 °F.
+- **Boiling point** = 212 °F − 1.9 °F for each 1,000 feet. At the default 5,280 feet (about a mile up) that is about 202 °F.
+- **Pull temperature** = the lower of 207 °F and the local boiling point (rounded) less 2 °F. At 5,280 feet that is 200 °F.
 - **Water temperature** = target × 3 − room − flour − friction. With a starter, target × 4, less the starter's temperature as well.
 
 ## Parts

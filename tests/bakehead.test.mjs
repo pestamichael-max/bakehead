@@ -27,7 +27,7 @@ await build({
 });
 const b = await import(pathToFileURL(outfile).href);
 
-test("water boils at about 202 F in Denver", () => {
+test("water boils at about 202 F at 5,280 ft", () => {
   assert.equal(b.DEFAULTS.altitudeFt, 5280);
   assert.equal(Math.round(b.localBoilF(5280)), 202);
   assert.equal(b.localBoilF(0), 212);

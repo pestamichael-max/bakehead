@@ -4,8 +4,8 @@ import { useState, useEffect, useRef, useCallback } from "react";
 
 /*
   BAKEHEAD — a bread-timing tool for baking under pressure, tuned for
-  Denver CO (~5,280 ft) baking in an enameled cast-iron bread cloche
-  (Dutch oven): shallow base, domed lid.
+  high altitude (5,280 ft by default, about a mile up) and a lidded
+  enameled cast-iron Dutch oven or bread cloche.
 
   Constants live in a saved Setup (stages + calibration + altitude + vessel).
   Variables (today's temperature, where you are) get punched in fresh.
@@ -55,7 +55,7 @@ const DEFAULTS = {
   refTemp: 75,            // calibration temp for the ferment durations above
   interval: 17,          // degrees per fermentation doubling
   curTemp: 70,           // today's dough/room temp (the daily variable)
-  altitudeFt: 5280,      // Denver, CO
+  altitudeFt: 5280,      // about a mile up; change it in setup
   altFactor: 1.0,        // ferment multiplier for pressure; 1.0 if your base times are already local
   startMethod: "cold",   // 'preheat' (searing pot) | 'cold' (enamel-safe cold start)
   bakeCheckMin: 52,      // minutes into the bake to TAKE THE LID OFF; 0 = off
@@ -430,8 +430,8 @@ export default function Bakehead() {
                   onChange={(v) => setSt((p) => ({ ...p, altFactor: Math.max(0.2, Math.min(1.5, v)) }))} />
               </div>
               <p className="hint hint--left">
-                If your stage times come from your own Denver bakes, leave the factor at 1.0 — altitude is
-                already in your numbers. If they're from a sea-level recipe, dough rises far faster up here
+                If your stage times come from your own bakes at this altitude, leave the factor at 1.0 — altitude is
+                already in your numbers. If they're from a sea-level recipe, dough rises far faster up high
                 (roughly ⅓–½ the time); tap below.
               </p>
               <button className="ghostlink" onClick={() => setSt((p) => ({ ...p, altFactor: 0.5 }))}>
@@ -462,7 +462,7 @@ export default function Bakehead() {
                 Lid on traps the dough's steam for spring; lid off browns the crust — that uncovering is the
                 one time-sensitive move, so the bake alarms you to do it. If the bottom over-darkens, lift the
                 loaf out onto the rack for the last few minutes. Pull at ~{done}{deg} internal (a moist crumb
-                can't pass the ~{boil}{deg} your water boils at up here).
+                can't pass the ~{boil}{deg} your water boils at, at this altitude).
               </p>
 
               <div className="setupcard__stages">
@@ -567,7 +567,7 @@ export default function Bakehead() {
                     Using a starter / preferment (×4)
                   </label>
                   <div className="ddt__out"><span>Use water at</span><strong className="num">{ddtWaterTemp(st.ddt)}{deg}</strong></div>
-                  <p className="hint">Up here, aim a touch cooler to slow the fast altitude rise. Hand-kneading friction ≈ 0–4°F. Watch the dough, not the clock.</p>
+                  <p className="hint">Up high, aim a touch cooler to slow the fast altitude rise. Hand-kneading friction ≈ 0–4°F. Watch the dough, not the clock.</p>
                 </div>
               )}
             </div>

@@ -1,0 +1,13 @@
+2027-01-02  Griswold & Hamilton
+
+	* README.md: Rewrite in the Griswold & Hamilton README standard.
+	Add badges, a links row and a known-limitations section.
+	* bakehead.jsx, DESIGN.md: Describe the default altitude as
+	5,280 ft, about a mile up, without naming a city.  Describe the pot
+	in general terms.  No change in behaviour.
+	* tests/bakehead.test.mjs: Rename the boiling-point test to match.
+	* .github/brand/badges/bakehead-badge-licence.svg,
+	.github/brand/badges/bakehead-badge-version.svg,
+	.github/brand/badges/bakehead-badge-language.svg,
+	.github/brand/badges/bakehead-badge-status.svg: New files.
+	* ChangeLog: New file.
